@@ -1,0 +1,6 @@
+# Core benchmark verifiers, CLI, and unit tests use only the Python >= 3.10
+# standard library (zero mandatory third-party runtime dependencies).
+#
+# Optional dependency for live execution inside Kaggle Benchmarks
+# (https://www.kaggle.com/benchmarks/build):
+# kaggle-benchmarks

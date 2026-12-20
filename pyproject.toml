@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-anthro-bench"
+version = "0.1.0"
+description = "Deterministic, zero-LLM-judge benchmark suite for structural anthropology, cross-cultural linguistics, comparative folklore, and human-AI epistemic auditing."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Atlas 3D Support Solutions (Atlas3DSS)"},
+]
+keywords = [
+    "anthropology",
+    "linguistics",
+    "folklore",
+    "benchmark",
+    "kaggle-benchmarks",
+    "anti-sycophancy",
+]
+dependencies = []
+
+[project.optional-dependencies]
+kaggle = [
+    "kaggle-benchmarks",
+]
+
+[project.scripts]
+atlas-anthro-bench = "atlas_anthro_bench:main"
+
+[project.urls]
+Repository = "https://github.com/Atlas3DSS/atlas-anthro-bench"
+
+[tool.setuptools]
+py-modules = ["atlas_anthro_bench", "kbench_anthro_tasks"]
