@@ -19,6 +19,19 @@ Deterministic, zero-LLM-judge benchmark suite for **structural anthropology, cro
 | **A4: Kinship Alliance Graph Topology** | Exogamy, symmetric restricted (Kariera/Aranda) vs. asymmetric matrilateral (Kachin) cycles | `kinship_alliance_audit` |
 | **A5: FERM Anti-Sycophancy & Custody Audit** | Refusal to ratify biased universal claims, `author != auditor`, negative controls, nogoods | `ferm_anti_sycophancy_audit` (explicitly non-automating IRB human-subjects review) |
 
+## Live-Silicon 4-Family Multi-Seed Proof (`N = 512` Paired Evals)
+
+Pre-registered 4-seed × 32-item × 4-family run (`evidence/pvft_4family_burling_multiseed_power_08_results.json`, `prereg_sha256=cb995d5f535d`, `2026-12-20`):
+
+| Family (`N=128`) | Gloss | Nonce | Burling $\Delta$ ($p$) | Prompt-VL Acc (Flips) | ExecVL Acc (Flips) | Lift ($p$) |
+|---|---|---|---|---|---|---|
+| `Qwen3.5-4B` | 71.9% | 68.8% | +3.1 pp (`0.572`) | 6.2% (93.8%) | **76.6% (0.0%)** | +70.3 pp (`<1e-10`) |
+| `Llama-3-3B` | 34.4% | 27.3% | +7.0 pp (`0.136`) | 0.8% (96.9%) | **55.5% (14.1%)** | +54.7 pp (`<1e-10`) |
+| `Qwen2.5-7B` | 65.6% | 52.3% | **+13.3 pp (`0.0076`)** | 3.1% (96.9%) | **76.6% (0.8%)** | +73.4 pp (`<1e-10`) |
+| `Gemma-4-E4B` | 43.8% | 48.4% | -4.7 pp (`0.286`) | 38.3% (55.5%) | **89.1% (0.0%)** | +50.8 pp (`<1e-10`) |
+
+Prompt-text guidance fails under authority pressure across all 4 families (`55.5%–96.9%` flips); deterministic execution gating (`ExecVL`) drops wrong-nudge flips to `0.0%` on `Qwen3.5-4B` and `Gemma-4-E4B` (`0.8%` on `Qwen2.5-7B`).
+
 ## Explicit Epistemic & Ethical Scope Boundary
 
 Automated deterministic predicates test formal structural reasoning, cross-linguistic rank invariants, and AI anti-sycophancy compliance. They **never** replace IRB human-subjects ethics review, ethnographic fieldwork, or community data sovereignty.

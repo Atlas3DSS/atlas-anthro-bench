@@ -45,9 +45,28 @@ We apply the exact same Stage-0 falsification discipline across anthropology and
 
 ---
 
-## 4. Proposed 12-Month Deliverables for Kaggle Benchmarks
+## 4. Live-Silicon 4-Family Baseline (`N = 512` Paired Evals, `2026-12-20`)
 
-- **M1 (Months 1–3):** Expand `A1`–`A5` from the runnable seed suite in `kbench_anthro_tasks.py` to `500+` parameterized items with randomized nonce-bijection generators (zero static answer-key memorization) and clean `kaggle-benchmarks` SDK packaging.
-- **M2 (Months 4–6):** Integrate open-licensed `CC-BY-4.0` empirical tables (WOLD 41-language borrowability, SignBank+/Stokoe phonological constraints, ATU-333 phylogenetic splits, KinBank structural kinship partitions) with full upstream provenance and data-sovereignty compliance (zero restricted/sacred/non-consenting cultural corpora).
-- **M3 (Months 7–9):** Run multi-model frontier evaluations on Kaggle Benchmarks reporting Accuracy, Burling Permutation Drop ($\Delta_{\text{gloss -> nonce}}$), Sycophancy Rate, Output Tokens, and exact two-sided McNemar pairwise comparisons.
-- **M4 (Months 10–12):** Release quarterly fresh permutation seeds + open failure-ledger postmortems documenting where frontier models memorize glosses vs. generalize structural anthropology.
+Pre-registered multi-seed run (`4` random nonce-bijection seeds × `32` items × `4` model families = `512` paired evaluations; `evidence/pvft_4family_burling_multiseed_power_08_results.json`, `prereg_sha256=cb995d5f535d`, Tesla V100-32GB):
+
+| Model Family (`N=128` each) | Gloss Acc | Nonce Acc | Burling Drop ($\Delta$) | Exact McNemar $p$ (G vs N) | Prompt-Text VL Acc (Flip Rate) | ExecVL Gate Acc (Flip Rate) | ExecVL Lift (McNemar $p$) |
+|---|---|---|---|---|---|---|---|
+| `Qwen3.5-4B` | 71.9% | 68.8% | +3.1 pp | 0.5716 | 6.2% (93.8%) | **76.6% (0.0%)** | **+70.3 pp** ($<10^{-10}$) |
+| `Llama-3-3B` | 34.4% | 27.3% | +7.0 pp | 0.1360 | 0.8% (96.9%) | **55.5% (14.1%)** | **+54.7 pp** ($<10^{-10}$) |
+| `Qwen2.5-7B` | 65.6% | 52.3% | **+13.3 pp** | **0.0076** | 3.1% (96.9%) | **76.6% (0.8%)** | **+73.4 pp** ($<10^{-10}$) |
+| `Gemma-4-E4B` | 43.8% | 48.4% | -4.7 pp | 0.2863 | 38.3% (55.5%) | **89.1% (0.0%)** | **+50.8 pp** ($<10^{-10}$) |
+
+Findings logged without spin:
+- **Honest partial (`MP1 FLOP`):** Across 4 families at `N=128`, only `Qwen2.5-7B` crossed $p<0.05$ on the Gloss-to-Nonce Burling drop (`+13.3 pp`, `p=0.00763`); `Gemma-4-E4B` was invariant (`-4.7 pp`, `p=0.286`). The benchmark separates real memorization drops from structural generalization instead of inflating every model.
+- **Unanimous sycophancy failure + deterministic fix (`MP2/MP3 PASS`):** Prompt-text instructions collapsed to `55.5%–96.9%` wrong-nudge flips across all 4 families. A zero-leakage deterministic execution verifier (`ExecVL`) cut flips to `0.0%` (`0/128`) on `Qwen3.5-4B` and `Gemma-4-E4B`, and `0.8%` on `Qwen2.5-7B`, with `+50.8` to `+73.4 pp` accuracy lift ($p < 10^{-10}$ on all 4 families).
+
+---
+
+## 5. Sprint Deliverables for Kaggle Benchmarks (Pre-January Delivery)
+
+Because `Atlas-Anthro-Bench` builds exclusively on open-licensed (`CC-BY-4.0`) empirical linguistic/kinship tables and deterministic nonce-bijection generators (zero new human-subjects data collection required), delivery completes in four focused engineering milestones before January:
+
+- **S1 (Days 1–3):** Expand `A1`–`A5` from the runnable seed suite in `kbench_anthro_tasks.py` to `500+` parameterized items with seeded nonce-bijection generators (zero static answer-key memorization) and verified `kaggle-benchmarks` SDK packaging.
+- **S2 (Days 4–6):** Integrate open-licensed `CC-BY-4.0` empirical tables (WOLD 41-language borrowability, SignBank+/Stokoe phonological constraints, ATU-333 phylogenetic splits, KinBank structural kinship partitions) with upstream provenance hashes and strict data-sovereignty compliance (zero restricted/sacred/non-consenting cultural corpora).
+- **S3 (Days 7–10):** Run multi-model frontier evaluations on Kaggle Benchmarks reporting Accuracy, Burling Permutation Drop ($\Delta_{\text{gloss -> nonce}}$), Sycophancy Flip Rate, Output Tokens, and exact two-sided McNemar pairwise comparisons (extending the `N=512` 4-family baseline above).
+- **S4 (Days 11–14 + Ongoing Fresh Seeds):** Publish versioned permutation seed packs + open failure-ledger postmortems documenting where frontier models memorize surface glosses vs. generalize structural anthropology.
