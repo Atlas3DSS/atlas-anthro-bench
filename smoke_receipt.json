@@ -1,0 +1,26 @@
+{
+  "a1_iroquois_vs_english_leak_rand": [
+    1.0,
+    0.4
+  ],
+  "a2_wold_spearman_gold_vs_rev": [
+    1.0,
+    -1.0
+  ],
+  "a3_four_point_residuals": [
+    0.0,
+    3.5
+  ],
+  "a4_kachin_n_lineages": 3,
+  "a5_ferm_passed": true,
+  "all_passed": true,
+  "elapsed_ms": 0.186,
+  "families_passed": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true
+  },
+  "schema_version": "atlas-anthro-bench-smoke/v1"
+}
